@@ -1,0 +1,27 @@
+appId: com.ivanovsky.passnotes.automation
+---
+- launchApp:
+    clearState: true
+- tapOn: Add entry
+- tapOn: Open file
+- tapOn: Fake File System
+
+# Input credentials for fake file system
+- tapOn: URL
+- inputText: content://fakefs.com
+- tapOn: Username
+- inputText: user
+- tapOn: Password
+- inputText: abc123
+
+- tapOn: Done
+- assertVisible: Select file
+
+# Select necessary file
+- tapOn: automation/
+- tapOn: basic.kdbx
+- tapOn: Done
+
+# Check selected file is displayed on Unlock screen
+- assertVisible: Unlock button
+- assertVisible: basic.kdbx
